@@ -16,7 +16,7 @@ html
                 th(scope="col") Vendor type
                 th(scope="col") Description Of Services
             tbody
-            if data && data.length
+            if data && data.length > 0
                 each vendor in data
                     tr
                         td= vendor.properties.name
