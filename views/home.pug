@@ -1,0 +1,17 @@
+//- ** This is a sample of a pug template and how it uses the data passed to it from index.js.
+
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 Vendors
+        .cards 
+            each vendor in data
+                .card 
+                    h2.card__name #{vendor.properties.name}
+                    .card__details
+                      span.vendor__tag #{vendor.properties.vendor_type}
+                      p.vendor_billing Billing Frequency: #{vendor.properties.description_of_services}

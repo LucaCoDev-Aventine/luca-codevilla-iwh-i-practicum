@@ -12,17 +12,17 @@ const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 
 // TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
 
-app.get('/vendors', async (req, res) => {
-    const contacts = 'https://api.hubapi.com/crm/objects/2026-09/2-258517338?properties=name,vendor_purpose,billing_frequency';
+app.get('/', async (req, res) => {
+    const vendors = 'https://api.hubapi.com/crm/objects/2026-09/2-258517338?properties=name,vendor_type,description_of_services';
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     }
     try {
-        const resp = await axios.get(contacts, { headers });
+        const resp = await axios.get(vendors, { headers });
         const data = resp.data.results;
-        console.log(data)
-        // res.render('contacts', { title: 'Contacts | HubSpot APIs', data });      
+
+        res.render('home', { title: 'Vendors List', data });      
     } catch (error) {
         console.error(error);
     }
