@@ -1,0 +1,23 @@
+//- ** This is a sample of a pug template and how it uses the data passed to it from index.js.
+
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 Create / Update Vendors
+            form(action="/submit" method="post")
+                div
+                    label(for="name") Vendor Name
+                    input#vendor-name(type="text" name="name" required)
+                div
+                        label(for="vendor_type") Vendor Type
+                        select#vendor_type(name="vendor_type" required)
+                            each type in data
+                                option(value=type.value) #{type.label}
+                div
+                    label(for="description_of_services") Description Of Services
+                    textarea#description_of_services(name="description_of_services" rows="5" required)
+                button(type="submit") Send
