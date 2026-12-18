@@ -6,53 +6,91 @@ body, * {
     padding: 0;
 }
 
+body {
+    margin: 2rem auto;
+    max-width: 1250px;
+    padding: 0 16px;
+}
+
 h1 {
-    margin: 1rem;
+    margin-bottom: 1rem;
 }
 
-.cards {
+.button-wrapper {
     display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
 }
 
-.card {
-    flex-basis: 31%;
-    margin: 1rem 0.4rem;
-    padding: 1rem 0.4rem 2.5rem 0.4rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+input[type="submit"],
+.button {
+    display: block;
+    background-color: #97cbb4;
+    border: none;
+    padding: .5rem 1rem;
+    margin-top: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #212121;
 }
 
-.card__email {
-    font-size: 1rem;
-}
-
+/* Form */
 .form-wrapper {
     font-size: 18px;
     max-width: 768px;
-    margin: 2rem auto;
-    padding: 2rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+    margin: 1rem auto;
 }
 
-label, input {
+label, input, select, textarea {
     margin-top: 5px;
     display: block;
+    width: stretch;
     font-size: inherit;
-}
-
-input[type="text"] {
     padding: .25rem;
 }
 
-input[type="submit"] {
-    background-color: lightgrey;
-    border: none;
-    padding: .375rem 1rem;
-    margin-top: 10px;
+/* Vendors table */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.vendors-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.vendors-table th,
+.vendors-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e5e9;
+}
+
+.vendors-table thead th {
+  background: #f5f7fa;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vendors-table tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.vendors-table tbody tr:hover {
+  background: #eef3f8;
+}
+
+.vendors-table .vendor__tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e6eefb;
+  color: #1f4b99;
+  font-size: 0.85rem;
+}
+
+.vendors-table .empty {
+  text-align: center;
+  color: #6b7280;
 }

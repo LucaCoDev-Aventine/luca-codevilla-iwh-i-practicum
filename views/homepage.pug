@@ -1,0 +1,30 @@
+//- ** This is a sample of a pug template and how it uses the data passed to it from index.js.
+
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 Vendors
+        .table-wrap
+        table.vendors-table
+            thead
+            tr
+                th(scope="col") Name
+                th(scope="col") Vendor type
+                th(scope="col") Description Of Services
+            tbody
+            if data && data.length
+                each vendor in data
+                    tr
+                        td= vendor.properties.name
+                        td
+                            span.vendor__tag= vendor.properties.vendor_type
+                        td= vendor.properties.description_of_services
+            else
+                tr
+                td.empty(colspan="3") No vendors found.
+        .button-wrapper
+            a.button(href="/update-cobj") Add a Vendor
