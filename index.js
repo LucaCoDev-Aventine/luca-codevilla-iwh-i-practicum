@@ -28,7 +28,6 @@ app.get('/', async (req, res) => {
     }
 });
 
-
 // TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
 
 app.get('/update-cobj', async (req, res) => {
@@ -43,9 +42,32 @@ app.get('/update-cobj', async (req, res) => {
         const data = resp.data.options;
   
         console.log(data)
-        res.render('updates', { title: 'Create Vendors', data});      
+        res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum', data});      
     } catch (error) {
         console.error(error);
+    }
+
+});
+
+app.post('/update', async (req, res) => {
+    const update = {
+        properties: {
+            "favorite_book": req.body.newVal
+        }
+    }
+
+    const email = req.query.email;
+    const updateContact = `https://api.hubapi.com/crm/v3/objects/contacts/${email}?idProperty=email`;
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+
+    try { 
+        await axios.patch(updateContact, update, { headers } );
+        res.redirect('back');
+    } catch(err) {
+        console.error(err);
     }
 
 });
